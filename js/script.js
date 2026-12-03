@@ -1,20 +1,27 @@
 // Funktion som hör till action-kroken "swap-image"
-function swapImage() {
-    console.log('swapImage kördes');
+// DATA: data-image och data-alt på knappen. TARGET: data-js-target="profile-image"
+function swapImage(button) {
+    const image = document.querySelector('[data-js-target="profile-image"]');
+    console.log('swapImage kördes', button.dataset.image, button.dataset.alt, image);
 }
 
 // Funktion som hör till action-kroken "filter-posts"
-function filterPosts() {
-    console.log('filterPosts kördes');
+// DATA: data-category på knappen. TARGET: data-js-target="posts-list"
+function filterPosts(button) {
+    const postsList = document.querySelector('[data-js-target="posts-list"]');
+    console.log('filterPosts kördes', button.dataset.category, postsList);
 }
 
-// Koppling: action-krok -> funktion
-const swapButton = document.querySelector('[data-js-action="swap-image"]');
-if (swapButton) {
-    swapButton.addEventListener('click', swapImage);
-}
+// Koppling: action-krok -> funktion (samma namn som i data-js-action)
+const actions = {
+    'swap-image': swapImage,
+    'filter-posts': filterPosts
+};
 
-const filterButtons = document.querySelectorAll('[data-js-action="filter-posts"]');
-filterButtons.forEach(function (button) {
-    button.addEventListener('click', filterPosts);
+// En lyssnare för hela sidan: hittar knappen med data-js-action och kör rätt funktion
+document.addEventListener('click', function (event) {
+    const button = event.target.closest('[data-js-action]');
+    if (!button) return;
+    const actionName = button.dataset.jsAction;
+    actions[actionName](button);
 });
