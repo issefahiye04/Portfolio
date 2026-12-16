@@ -1,3 +1,142 @@
+/* ==============================
+   GEMENSAMT FÖR HELA SIDAN
+   ============================== */
+
+/* Variabler med färger, typsnitt och avstånd.
+   Vi använder dem överallt så att alla sidor ser likadana ut. */
+:root {
+    /* Färger */
+    --farg-bla: #1E3A5F;        /* header, footer och rubriker */
+    --farg-orange: #B8501A;     /* knappar och länkar */
+    --farg-ljusorange: #F4A261; /* aktiv länk i menyn och fokus */
+    --farg-bakgrund: #F7F7F5;   /* bakgrund på sidan */
+    --farg-vit: #FFFFFF;        /* bakgrund på kort */
+    --farg-text: #1F2328;       /* vanlig text */
+    --farg-gra-text: #5A6270;   /* mindre viktig text */
+
+    /* Typsnitt */
+    --font-rubrik: Georgia, serif;   /* rubriker */
+    --font-text: Arial, sans-serif;  /* vanlig text */
+
+    /* Avstånd */
+    --avstand-liten: 8px;
+    --avstand-mellan: 16px;
+    --avstand-stor: 32px;
+
+    /* Rundade hörn och skugga på kort */
+    --rundning: 8px;
+    --skugga: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Gör så att padding och border räknas in i bredden */
+* {
+    box-sizing: border-box;
+}
+
+/* Grundinställningar för hela sidan */
+body {
+    margin: 0;
+    font-family: var(--font-text);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--farg-text);
+    background-color: var(--farg-bakgrund);
+}
+
+/* Bilder blir aldrig bredare än rutan de ligger i (ingen scroll i sidled) */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Rubriker */
+h1,
+h2,
+h3 {
+    font-family: var(--font-rubrik);
+    color: var(--farg-bla);
+    line-height: 1.2;
+    margin-top: 0;
+}
+
+h1 {
+    font-size: 30px;
+}
+
+h2 {
+    font-size: 22px;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+/* Länkar */
+a {
+    color: var(--farg-orange);
+}
+
+/* Syns tydligt när man går runt med tangentbordet (Tab) */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--farg-ljusorange);
+    outline-offset: 2px;
+}
+
+/* Innehållet på sidan hamnar i mitten och blir inte för brett */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: var(--avstand-stor) var(--avstand-mellan);
+}
+
+/* Header och footer har samma blå färg på alla sidor */
+.page-header,
+.page-footer {
+    background-color: var(--farg-bla);
+    color: var(--farg-vit);
+}
+
+/* Texten i footern */
+.page-footer {
+    text-align: center;
+    padding: var(--avstand-mellan);
+    font-size: 14px;
+}
+
+/* Länkarna i menyn är vita, den aktiva sidan är ljusorange */
+.navigation__link {
+    color: var(--farg-vit);
+    text-decoration: none;
+}
+
+.navigation__link--active {
+    color: var(--farg-ljusorange);
+    font-weight: 600;
+    border-bottom: 3px solid var(--farg-ljusorange);
+}
+
+/* Media query (mobile first): större rubriker när skärmen är bredare än 768px */
+@media (min-width: 768px) {
+    h1 {
+        font-size: 44px;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+
+    h3 {
+        font-size: 20px;
+    }
+}
+
+/* ==============================
+   VÅRA EGNA DELAR (BEM)
+   Ismail: header/nav (Flexbox), Om mig, Kontakt, tack.php
+   Abdelbaset: Kompetenser, Projekt (Grid), Utbildning
+   ============================== */
+
 /* Gemensamma delar */
 .page-header {}
 .navigation {}
