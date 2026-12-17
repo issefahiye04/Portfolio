@@ -6,34 +6,34 @@
    Vi använder dem överallt så att alla sidor ser likadana ut. */
 :root {
     /* Färger */
-    --farg-bla: #1E3A5F;        /* header, footer och rubriker */
-    --farg-orange: #B8501A;     /* knappar och länkar */
-    --farg-ljusorange: #F4A261; /* aktiv länk i menyn och fokus */
-    --farg-bakgrund: #F7F7F5;   /* bakgrund på sidan */
-    --farg-vit: #FFFFFF;        /* bakgrund på kort */
-    --farg-text: #1F2328;       /* vanlig text */
-    --farg-gra-text: #5A6270;   /* mindre viktig text */
+    --farg-bla: #1E3A5F;
+    --farg-orange: #B8501A;
+    --farg-ljusorange: #F4A261;
+    --farg-bakgrund: #F7F7F5;
+    --farg-vit: #FFFFFF;
+    --farg-text: #1F2328;
+    --farg-gra-text: #5A6270;
 
     /* Typsnitt */
-    --font-rubrik: Georgia, serif;   /* rubriker */
-    --font-text: Arial, sans-serif;  /* vanlig text */
+    --font-rubrik: Georgia, serif;
+    --font-text: Arial, sans-serif;
 
     /* Avstånd */
     --avstand-liten: 8px;
     --avstand-mellan: 16px;
     --avstand-stor: 32px;
 
-    /* Rundade hörn och skugga på kort */
+    /* Rundade hörn och skugga */
     --rundning: 8px;
     --skugga: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-/* Gör så att padding och border räknas in i bredden */
+/* Box sizing */
 * {
     box-sizing: border-box;
 }
 
-/* Grundinställningar för hela sidan */
+/* Grundinställningar */
 body {
     margin: 0;
     font-family: var(--font-text);
@@ -43,7 +43,7 @@ body {
     background-color: var(--farg-bakgrund);
 }
 
-/* Bilder blir aldrig bredare än rutan de ligger i (ingen scroll i sidled) */
+/* Bilder */
 img {
     max-width: 100%;
     height: auto;
@@ -76,35 +76,34 @@ a {
     color: var(--farg-orange);
 }
 
-/* Syns tydligt när man går runt med tangentbordet (Tab) */
+/* Tangentbordsfokus */
 a:focus-visible,
 button:focus-visible {
     outline: 3px solid var(--farg-ljusorange);
     outline-offset: 2px;
 }
 
-/* Innehållet på sidan hamnar i mitten och blir inte för brett */
+/* Sidans huvudinnehåll */
 main {
     max-width: 1100px;
     margin: 0 auto;
     padding: var(--avstand-stor) var(--avstand-mellan);
 }
 
-/* Header och footer har samma blå färg på alla sidor */
+/* Gemensam header och footer */
 .page-header,
 .page-footer {
     background-color: var(--farg-bla);
     color: var(--farg-vit);
 }
 
-/* Texten i footern */
 .page-footer {
     text-align: center;
     padding: var(--avstand-mellan);
     font-size: 14px;
 }
 
-/* Länkarna i menyn är vita, den aktiva sidan är ljusorange */
+/* Navigation */
 .navigation__link {
     color: var(--farg-vit);
     text-decoration: none;
@@ -116,7 +115,7 @@ main {
     border-bottom: 3px solid var(--farg-ljusorange);
 }
 
-/* Media query (mobile first): större rubriker när skärmen är bredare än 768px */
+/* Större rubriker på bredare skärmar */
 @media (min-width: 768px) {
     h1 {
         font-size: 44px;
@@ -133,160 +132,554 @@ main {
 
 /* ==============================
    VÅRA EGNA DELAR (BEM)
-   Ismail: header/nav (Flexbox), Om mig, Kontakt, tack.php
-   Abdelbaset: Kompetenser, Projekt (Grid), Utbildning
+
+   Ismail:
+   Header/nav (Flexbox)
+   Om mig, Kontakt, tack.php
+
+   Abdelbaset:
+   Kompetenser, Projekt (Grid), Utbildning
    ============================== */
 
-/* Gemensamma delar */
+/* ==============================
+   GEMENSAMMA DELAR
+   ============================== */
+
 .page-header {}
+
 .navigation {}
+
 .navigation__list {}
+
 .navigation__item {}
+
 .navigation__link {
     display: inline-block;
     padding: 12px;
 }
+
 .navigation__link--active {}
+
 .page-footer {}
+
 .page-footer__text {}
 
-/* Om mig */
+/* ==============================
+   OM MIG - ISMAIL
+   ============================== */
+
 .profile {}
+
 .profile__title {}
+
 .profile__text {}
+
 .profile__figure {}
+
 .profile__image {}
+
 .profile__caption {}
+
 .profile__button {}
+
 .background {}
+
 .background__title {}
+
 .background__text {}
+
 .goals {}
+
 .goals__title {}
+
 .goals__text {}
 
-/* Lärdagbok */
+/* ==============================
+   LÄRDAGBOK
+   ============================== */
+
 .posts {}
+
 .posts__title {}
+
 .posts__intro {}
+
 .posts__filters {}
+
 .posts__filter-item {
     display: inline-block;
     margin: 4px;
 }
+
 .posts__filter-button {
     display: inline-block;
     padding: 12px 16px;
 }
+
 .posts__filter-button--active {}
+
 .posts__list {}
+
 .post-card {}
+
 .post-card__title {}
+
 .post-card__meta {}
+
 .post-card__text {}
 
-/* Kompetenser */
-.skills {}
-.skills__title {}
-.skills__text {}
-.technical-skills {}
-.technical-skills__title {}
-.technical-skills__text {}
-.technical-skills__table {}
-.technical-skills__caption {}
-.technical-skills__head {}
-.technical-skills__row {}
-.technical-skills__heading {}
-.technical-skills__body {}
-.technical-skills__cell {}
-.personal-skills {}
-.personal-skills__title {}
-.personal-skills__list {}
-.personal-skills__item {}
+/* ==============================
+   KONTAKT - ISMAIL
+   ============================== */
 
-.learning-goals {}
-.learning-goals__title {}
-.learning-goals__text {}
-
-/* Projekt */
-.projects {}
-.projects__title {}
-.projects__text {}
-
-.project-card {}
-.project-card__title {}
-.project-card__text {}
-.project-card__subtitle {}
-.project-card__list {}
-.project-card__item {}
-.project-card__status {}
-
-.project-contact {}
-.project-contact__title {}
-.project-contact__text {}
-.project-contact__link {}
-
-/* Utbildning och erfarenhet */
-.education {}
-.education__title {}
-.education__text {}
-
-.studies {}
-.studies__title {}
-.studies__subtitle {}
-.studies__text {}
-.studies__list {}
-.studies__item {}
-
-.experience {}
-.experience__title {}
-.experience__subtitle {}
-.experience__text {}
-.experience__list {}
-.experience__item {}
-
-.career-goals {}
-.career-goals__title {}
-.career-goals__text {}
-.career-goals__link {}
-
-/* Kontakt */
 .contact-intro {}
+
 .contact-intro__title {}
+
 .contact-intro__text {}
 
 .contact-details {}
+
 .contact-details__title {}
+
 .contact-details__list {}
+
 .contact-details__item {
     margin: 4px 0;
 }
+
 .contact-details__link {
     display: inline-block;
     padding: 12px;
 }
 
 .contact-form-section {}
+
 .contact-form-section__title {}
+
 .contact-form {}
+
 .contact-form__group {}
+
 .contact-form__label {}
+
 .contact-form__input {}
+
 .contact-form__select {}
+
 .contact-form__fieldset {}
+
 .contact-form__legend {}
+
 .contact-form__radio-group {}
+
 .contact-form__radio {}
+
 .contact-form__radio-label {}
+
 .contact-form__textarea {}
+
 .contact-form__button {}
 
-/* Tack */
+/* ==============================
+   TACK - ISMAIL
+   ============================== */
+
 .thank-you {}
+
 .thank-you__title {}
+
 .thank-you__text {}
+
 .thank-you__link {}
+
 .thank-you__summary {}
+
 .thank-you__item {}
+
 .thank-you__term {}
+
 .thank-you__value {}
+
+/* ======================================
+   ABDELB ASET - KOMPETENSER
+   ====================================== */
+
+/* Hela kompetenssidan */
+.skills {
+    width: 100%;
+}
+
+.skills__title {
+    margin-bottom: var(--avstand-mellan);
+}
+
+.skills__text {
+    max-width: 70ch;
+    margin-bottom: var(--avstand-mellan);
+}
+
+/* Tekniska kunskaper */
+.technical-skills {
+    margin-top: var(--avstand-stor);
+    overflow-x: auto;
+}
+
+.technical-skills__title {
+    margin-bottom: var(--avstand-liten);
+}
+
+.technical-skills__text {
+    margin-bottom: var(--avstand-mellan);
+}
+
+/* Tabellen */
+.technical-skills__table {
+    width: 100%;
+    min-width: 540px;
+    border-collapse: collapse;
+    background-color: var(--farg-vit);
+}
+
+.technical-skills__caption {
+    text-align: left;
+    font-weight: bold;
+    color: var(--farg-bla);
+    padding-bottom: var(--avstand-liten);
+}
+
+/* Blå tabellrubrik */
+.technical-skills__head {
+    background-color: var(--farg-bla);
+    color: var(--farg-vit);
+}
+
+.technical-skills__heading,
+.technical-skills__cell {
+    padding: 12px;
+    border: 1px solid #DCE1E6;
+    text-align: left;
+    vertical-align: top;
+}
+
+.technical-skills__head .technical-skills__heading {
+    color: var(--farg-vit);
+}
+
+/* Raderna får en diskret bakgrund vid hover */
+.technical-skills__body .technical-skills__row:hover {
+    background-color: #F0F3F6;
+}
+
+/* Personliga kompetenser */
+.personal-skills {
+    margin-top: var(--avstand-stor);
+}
+
+.personal-skills__title {
+    margin-bottom: var(--avstand-mellan);
+}
+
+.personal-skills__list {
+    margin: 0;
+    padding-left: 24px;
+}
+
+.personal-skills__item {
+    margin-bottom: var(--avstand-mellan);
+    padding-left: 4px;
+}
+
+.personal-skills__item::marker {
+    color: var(--farg-bla);
+}
+
+.personal-skills__item strong {
+    color: var(--farg-bla);
+}
+
+/* Mina utvecklingsmål */
+.learning-goals {
+    margin-top: var(--avstand-stor);
+    padding-top: var(--avstand-mellan);
+    border-top: 2px solid var(--farg-bla);
+}
+
+.learning-goals__title {
+    margin-bottom: var(--avstand-liten);
+}
+
+.learning-goals__text {
+    max-width: 70ch;
+}
+
+/* Responsiv anpassning för mobil */
+@media (max-width: 600px) {
+    .skills__text {
+        font-size: 15px;
+    }
+
+    .technical-skills__table {
+        font-size: 14px;
+    }
+
+    .technical-skills__heading,
+    .technical-skills__cell {
+        padding: 8px;
+    }
+}
+
+/* ======================================
+   ABDELB ASET - PROJEKT
+   ====================================== */
+
+/* Projektsektion med CSS Grid */
+.projects {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+}
+
+.projects__title {
+    margin-bottom: 0;
+}
+
+.projects__text {
+    max-width: 70ch;
+    margin: 0;
+}
+
+/* Varje projekt */
+.project-card {
+    min-width: 0;
+    padding: 20px;
+    background-color: var(--farg-vit);
+    border: 1px solid #DCE1E6;
+    border-top: 4px solid var(--farg-bla);
+    border-radius: var(--rundning);
+}
+
+.project-card__title {
+    margin-bottom: var(--avstand-mellan);
+}
+
+.project-card__text {
+    margin-bottom: var(--avstand-mellan);
+}
+
+.project-card__subtitle {
+    margin-top: var(--avstand-mellan);
+    margin-bottom: var(--avstand-liten);
+}
+
+.project-card__list {
+    padding-left: 22px;
+}
+
+.project-card__item {
+    margin-bottom: var(--avstand-liten);
+}
+
+.project-card__item::marker {
+    color: var(--farg-bla);
+}
+
+.project-card__status {
+    margin-top: var(--avstand-mellan);
+    font-size: 14px;
+    font-style: italic;
+    color: var(--farg-gra-text);
+}
+
+/* Kontaktsektion längst ner */
+.project-contact {
+    padding: 20px;
+    border-top: 2px solid var(--farg-bla);
+    background-color: var(--farg-vit);
+}
+
+.project-contact__title {
+    margin-bottom: var(--avstand-liten);
+}
+
+.project-contact__text {
+    margin-bottom: var(--avstand-mellan);
+}
+
+.project-contact__link {
+    display: inline-block;
+    padding: 10px 16px;
+    min-height: 44px;
+    background-color: var(--farg-orange);
+    color: var(--farg-vit);
+    border-radius: var(--rundning);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.project-contact__link:hover {
+    background-color: var(--farg-bla);
+}
+
+.project-contact__link:focus-visible {
+    outline: 3px solid var(--farg-ljusorange);
+    outline-offset: 3px;
+}
+
+/* Desktop: två projekt bredvid varandra */
+@media (min-width: 768px) {
+    .projects {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .projects__title,
+    .projects__text,
+    .project-contact {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Mobil: projekten visas under varandra */
+@media (max-width: 767px) {
+    .projects {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card {
+        padding: 16px;
+    }
+}
+
+/* ======================================
+   ABDELB ASET - UTBILDNING
+   ====================================== */
+
+/* Utbildningssidan */
+.education {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+}
+
+.education__title {
+    margin-bottom: 0;
+}
+
+.education__text {
+    max-width: 70ch;
+    margin: 0;
+}
+
+/* Gemensam stil för utbildning och erfarenhet */
+.studies,
+.experience {
+    min-width: 0;
+    padding: 20px;
+    background-color: var(--farg-vit);
+    border: 1px solid #DCE1E6;
+    border-top: 4px solid var(--farg-bla);
+    border-radius: var(--rundning);
+}
+
+/* Utbildning */
+.studies__title {
+    margin-bottom: var(--avstand-mellan);
+}
+
+.studies__subtitle {
+    margin-top: var(--avstand-mellan);
+    margin-bottom: var(--avstand-liten);
+}
+
+.studies__text {
+    margin-bottom: var(--avstand-mellan);
+}
+
+.studies__list {
+    padding-left: 22px;
+}
+
+.studies__item {
+    margin-bottom: var(--avstand-liten);
+}
+
+.studies__item::marker {
+    color: var(--farg-bla);
+}
+
+/* Arbetslivserfarenhet */
+.experience__title {
+    margin-bottom: var(--avstand-mellan);
+}
+
+.experience__subtitle {
+    margin-top: var(--avstand-mellan);
+    margin-bottom: var(--avstand-liten);
+}
+
+.experience__text {
+    margin-bottom: var(--avstand-mellan);
+}
+
+.experience__list {
+    padding-left: 22px;
+}
+
+.experience__item {
+    margin-bottom: var(--avstand-liten);
+}
+
+.experience__item::marker {
+    color: var(--farg-bla);
+}
+
+/* Mina framtida mål */
+.career-goals {
+    padding: 20px;
+    border-top: 2px solid var(--farg-bla);
+    background-color: var(--farg-vit);
+}
+
+.career-goals__title {
+    margin-bottom: var(--avstand-mellan);
+}
+
+.career-goals__text {
+    margin-bottom: var(--avstand-mellan);
+}
+
+.career-goals__link {
+    display: inline-block;
+    padding: 10px 0;
+    min-height: 44px;
+    color: var(--farg-orange);
+    font-weight: bold;
+}
+
+/* Desktop: utbildning och erfarenhet i två kolumner */
+@media (min-width: 768px) {
+    .education {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .education__title,
+    .education__text,
+    .career-goals {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Mobil: en kolumn */
+@media (max-width: 767px) {
+    .education {
+        grid-template-columns: 1fr;
+    }
+
+    .studies,
+    .experience,
+    .career-goals {
+        padding: 16px;
+    }
+}
