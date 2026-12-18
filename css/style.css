@@ -105,6 +105,8 @@ main {
 
 /* Navigation */
 .navigation__link {
+    display: inline-block;
+    padding: 12px;
     color: var(--farg-vit);
     text-decoration: none;
 }
@@ -145,10 +147,6 @@ main {
    GEMENSAMMA DELAR
    ============================== */
 
-.page-header {}
-
-.navigation {}
-
 /* Flexbox gör att menylänkarna hamnar på en rad.
    flex-wrap gör att de hoppar ner till nästa rad på mobilen.
    list-style tar bort pricken och margin 0 tar bort den ljusa randen ovanför headern */
@@ -162,17 +160,6 @@ main {
     max-width: 1100px;
 }
 
-.navigation__item {}
-
-.navigation__link {
-    display: inline-block;
-    padding: 12px;
-}
-
-.navigation__link--active {}
-
-.page-footer {}
-
 .page-footer__text {
     margin: 0;
 }
@@ -184,10 +171,6 @@ main {
 .profile {
     margin-bottom: var(--avstand-stor);
 }
-
-.profile__title {}
-
-.profile__text {}
 
 .profile__figure {
     margin: var(--avstand-mellan) 0;
@@ -216,20 +199,8 @@ main {
     cursor: pointer;
 }
 
-/* Bakgrund blir ett vitt kort */
-.background {
-    background-color: var(--farg-vit);
-    padding: var(--avstand-mellan);
-    border-radius: var(--rundning);
-    box-shadow: var(--skugga);
-    margin-bottom: var(--avstand-mellan);
-}
-
-.background__title {}
-
-.background__text {}
-
-/* Mål blir också ett vitt kort */
+/* Bakgrund och Mål blir vita kort */
+.background,
 .goals {
     background-color: var(--farg-vit);
     padding: var(--avstand-mellan);
@@ -238,21 +209,9 @@ main {
     margin-bottom: var(--avstand-mellan);
 }
 
-.goals__title {}
-
-.goals__text {}
-
 /* ==============================
    LÄRDAGBOK
    ============================== */
-
-.posts {}
-
-.posts__title {}
-
-.posts__intro {}
-
-.posts__filters {}
 
 .posts__filter-item {
     display: inline-block;
@@ -264,33 +223,13 @@ main {
     padding: 12px 16px;
 }
 
-.posts__filter-button--active {}
-
-.posts__list {}
-
-.post-card {}
-
-.post-card__title {}
-
-.post-card__meta {}
-
-.post-card__text {}
-
 /* ==============================
    KONTAKT - ISMAIL
    ============================== */
 
-.contact-intro {}
-
-.contact-intro__title {}
-
-.contact-intro__text {}
-
 .contact-details {
     margin-bottom: var(--avstand-stor);
 }
-
-.contact-details__title {}
 
 /* Tar bort pricken framför länkarna */
 .contact-details__list {
@@ -306,10 +245,6 @@ main {
     display: inline-block;
     padding: 12px;
 }
-
-.contact-form-section {}
-
-.contact-form-section__title {}
 
 /* Formuläret ligger i ett vitt kort */
 .contact-form {
@@ -332,16 +267,9 @@ main {
 }
 
 /* Fälten blir lika breda som formuläret */
-.contact-form__input {
-    width: 100%;
-    padding: 10px;
-    font-family: var(--font-text);
-    font-size: 16px;
-    border: 1px solid var(--farg-gra-text);
-    border-radius: 4px;
-}
-
-.contact-form__select {
+.contact-form__input,
+.contact-form__select,
+.contact-form__textarea {
     width: 100%;
     padding: 10px;
     font-family: var(--font-text);
@@ -358,21 +286,6 @@ main {
 
 .contact-form__legend {
     font-weight: bold;
-}
-
-.contact-form__radio-group {}
-
-.contact-form__radio {}
-
-.contact-form__radio-label {}
-
-.contact-form__textarea {
-    width: 100%;
-    padding: 10px;
-    font-family: var(--font-text);
-    font-size: 16px;
-    border: 1px solid var(--farg-gra-text);
-    border-radius: 4px;
 }
 
 /* Samma orange knapp som på Om mig */
@@ -399,16 +312,6 @@ main {
     box-shadow: var(--skugga);
     margin-bottom: var(--avstand-mellan);
 }
-
-.thank-you__title {}
-
-.thank-you__text {}
-
-.thank-you__link {}
-
-.thank-you__summary {}
-
-.thank-you__item {}
 
 .thank-you__term {
     font-weight: bold;
