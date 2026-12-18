@@ -149,7 +149,18 @@ main {
 
 .navigation {}
 
-.navigation__list {}
+/* Flexbox gör att menylänkarna hamnar på en rad.
+   flex-wrap gör att de hoppar ner till nästa rad på mobilen.
+   list-style tar bort pricken och margin 0 tar bort den ljusa randen ovanför headern */
+.navigation__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--avstand-liten);
+    list-style: none;
+    margin: 0 auto;
+    padding: 0 var(--avstand-mellan);
+    max-width: 1100px;
+}
 
 .navigation__item {}
 
@@ -162,33 +173,70 @@ main {
 
 .page-footer {}
 
-.page-footer__text {}
+.page-footer__text {
+    margin: 0;
+}
 
 /* ==============================
    OM MIG - ISMAIL
    ============================== */
 
-.profile {}
+.profile {
+    margin-bottom: var(--avstand-stor);
+}
 
 .profile__title {}
 
 .profile__text {}
 
-.profile__figure {}
+.profile__figure {
+    margin: var(--avstand-mellan) 0;
+}
 
-.profile__image {}
+/* Rundade hörn på bilden */
+.profile__image {
+    border-radius: var(--rundning);
+}
 
-.profile__caption {}
+/* Bildtexten är lite mindre och grå */
+.profile__caption {
+    font-size: 14px;
+    color: var(--farg-gra-text);
+}
 
-.profile__button {}
+/* Orange knapp */
+.profile__button {
+    font-family: var(--font-text);
+    font-size: 16px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: var(--rundning);
+    background-color: var(--farg-orange);
+    color: var(--farg-vit);
+    cursor: pointer;
+}
 
-.background {}
+/* Bakgrund blir ett vitt kort */
+.background {
+    background-color: var(--farg-vit);
+    padding: var(--avstand-mellan);
+    border-radius: var(--rundning);
+    box-shadow: var(--skugga);
+    margin-bottom: var(--avstand-mellan);
+}
 
 .background__title {}
 
 .background__text {}
 
-.goals {}
+/* Mål blir också ett vitt kort */
+.goals {
+    background-color: var(--farg-vit);
+    padding: var(--avstand-mellan);
+    border-radius: var(--rundning);
+    box-shadow: var(--skugga);
+    margin-bottom: var(--avstand-mellan);
+}
 
 .goals__title {}
 
@@ -238,11 +286,17 @@ main {
 
 .contact-intro__text {}
 
-.contact-details {}
+.contact-details {
+    margin-bottom: var(--avstand-stor);
+}
 
 .contact-details__title {}
 
-.contact-details__list {}
+/* Tar bort pricken framför länkarna */
+.contact-details__list {
+    list-style: none;
+    padding: 0;
+}
 
 .contact-details__item {
     margin: 4px 0;
@@ -257,19 +311,54 @@ main {
 
 .contact-form-section__title {}
 
-.contact-form {}
+/* Formuläret ligger i ett vitt kort */
+.contact-form {
+    background-color: var(--farg-vit);
+    padding: var(--avstand-mellan);
+    border-radius: var(--rundning);
+    box-shadow: var(--skugga);
+    max-width: 600px;
+}
 
-.contact-form__group {}
+.contact-form__group {
+    margin-bottom: var(--avstand-mellan);
+}
 
-.contact-form__label {}
+/* Etiketten hamnar ovanför fältet */
+.contact-form__label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
 
-.contact-form__input {}
+/* Fälten blir lika breda som formuläret */
+.contact-form__input {
+    width: 100%;
+    padding: 10px;
+    font-family: var(--font-text);
+    font-size: 16px;
+    border: 1px solid var(--farg-gra-text);
+    border-radius: 4px;
+}
 
-.contact-form__select {}
+.contact-form__select {
+    width: 100%;
+    padding: 10px;
+    font-family: var(--font-text);
+    font-size: 16px;
+    border: 1px solid var(--farg-gra-text);
+    border-radius: 4px;
+}
 
-.contact-form__fieldset {}
+.contact-form__fieldset {
+    border: 1px solid #DDE1E6;
+    border-radius: 4px;
+    margin-bottom: var(--avstand-mellan);
+}
 
-.contact-form__legend {}
+.contact-form__legend {
+    font-weight: bold;
+}
 
 .contact-form__radio-group {}
 
@@ -277,15 +366,39 @@ main {
 
 .contact-form__radio-label {}
 
-.contact-form__textarea {}
+.contact-form__textarea {
+    width: 100%;
+    padding: 10px;
+    font-family: var(--font-text);
+    font-size: 16px;
+    border: 1px solid var(--farg-gra-text);
+    border-radius: 4px;
+}
 
-.contact-form__button {}
+/* Samma orange knapp som på Om mig */
+.contact-form__button {
+    font-family: var(--font-text);
+    font-size: 16px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: var(--rundning);
+    background-color: var(--farg-orange);
+    color: var(--farg-vit);
+    cursor: pointer;
+}
 
 /* ==============================
    TACK - ISMAIL
    ============================== */
 
-.thank-you {}
+/* Tack-sidan blir ett vitt kort */
+.thank-you {
+    background-color: var(--farg-vit);
+    padding: var(--avstand-mellan);
+    border-radius: var(--rundning);
+    box-shadow: var(--skugga);
+    margin-bottom: var(--avstand-mellan);
+}
 
 .thank-you__title {}
 
@@ -297,9 +410,14 @@ main {
 
 .thank-you__item {}
 
-.thank-you__term {}
+.thank-you__term {
+    font-weight: bold;
+    color: var(--farg-bla);
+}
 
-.thank-you__value {}
+.thank-you__value {
+    margin: 0 0 var(--avstand-mellan) 0;
+}
 
 /* ======================================
    ABDELB ASET - KOMPETENSER
